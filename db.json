@@ -1,0 +1,122 @@
+{
+  "applications": [
+    {
+      "id": "7ab3",
+      "studentDetails": {
+        "fullName": "Rashvi",
+        "gender": "female",
+        "dob": "2004-12-30",
+        "bloodGroup": "B+",
+        "mobile": "6364497462",
+        "email": "rashvi709@gmail.com",
+        "address": "8-113, NADIBETTU, NAKRE KUKKUNDOOR",
+        "parentName": "Revati",
+        "parentContact": "9449438109",
+        "photoUrl": "",
+        "birthCertificateUrl": "",
+        "aadhaarUrl": ""
+      },
+      "admission": {
+        "academicYear": "2024",
+        "course": "BTech",
+        "otherCourse": "",
+        "branch": "cs",
+        "admissionType": "Management",
+        "otherAdmissionType": "",
+        "entranceExam": "",
+        "entranceRank": "",
+        "admissionDate": "2022-01-30",
+        "usn": "01SU22AI061",
+        "feeStructure": "100000",
+        "scholarship": "No"
+      },
+      "education": {
+        "school10": "SHRIMADH BHUVANENDRA",
+        "board10": "STATE BOARD",
+        "year10": "2020",
+        "percentage10": "83.53",
+        "college12": "DR.NSAM NITTE",
+        "stream12": "SCIENCE",
+        "year12": "2022",
+        "percentage12": "84.9"
+      },
+      "activities": {
+        "workshops": "Agentic AI for automated data insights",
+        "internships": "machine learning",
+        "projects": "civic issuse detector",
+        "sports": "Cricket",
+        "documentUrls": []
+      },
+      "status": "submitted",
+      "userId": "1",
+      "applicantEmail": "student@example.com"
+    },
+    {
+      "id": "f08f",
+      "studentDetails": {
+        "fullName": "Ranjita",
+        "gender": "female",
+        "dob": "2004-11-08",
+        "bloodGroup": "B+",
+        "mobile": "6364497462",
+        "email": "rashvi709@gmail.com",
+        "address": "8-113, NADIBETTU, NAKRE KUKKUNDOOR",
+        "parentName": "Revati",
+        "parentContact": "9449438109",
+        "photoUrl": "",
+        "birthCertificateUrl": "",
+        "aadhaarUrl": ""
+      },
+      "admission": {
+        "academicYear": "2024",
+        "course": "BE",
+        "otherCourse": "",
+        "branch": "cs",
+        "admissionType": "CET",
+        "otherAdmissionType": "",
+        "entranceExam": "MCAT",
+        "entranceRank": "222",
+        "admissionDate": "2022-01-03",
+        "usn": "01SU22AI033",
+        "feeStructure": "99985",
+        "scholarship": "Yes"
+      },
+      "education": {
+        "school10": "SHRIMADH BHUVANENDRA",
+        "board10": "STATE BOARD",
+        "year10": "2020",
+        "percentage10": "99",
+        "college12": "DR NSAM NITTE",
+        "stream12": "SCIENCE",
+        "year12": "2022",
+        "percentage12": "90"
+      },
+      "activities": {
+        "workshops": "Agentic Ai",
+        "internships": "AI engineer",
+        "projects": "",
+        "sports": "",
+        "documentUrls": []
+      },
+      "status": "submitted",
+      "userId": "1",
+      "applicantEmail": "student@example.com"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "student@example.com",
+      "password": "password123",
+      "name": "Student User",
+      "role": "student"
+    },
+    {
+      "id": "2",
+      "email": "admin@example.com",
+      "password": "admin123",
+      "name": "Admin User",
+      "role": "admin"
+    }
+  ]
+}

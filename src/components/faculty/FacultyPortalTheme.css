@@ -1,0 +1,788 @@
+/*
+   FacultyPortalTheme.css — Premium Design System
+   Glassmorphism • Micro-animations • Elegant typography
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ─── KEYFRAMES ──────────────────────────────────────────────────────────── */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulsePortal {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes borderGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+    }
+}
+
+/* ─── ROOT VARIABLES ─────────────────────────────────────────────────────── */
+:root {
+    --fp-primary: #4f46e5;
+    --fp-primary-hover: #4338ca;
+    --fp-primary-light: #eef2ff;
+    --fp-primary-glow: rgba(79, 70, 229, 0.25);
+    --fp-indigo: #6366f1;
+    --fp-violet: #7c3aed;
+    --fp-cyan: #06b6d4;
+
+    --fp-success: #059669;
+    --fp-danger: #dc2626;
+    --fp-warning: #d97706;
+    --fp-info: #0ea5e9;
+
+    --fp-dark: #0f172a;
+    --fp-bg: #f1f5f9;
+    --fp-white: #ffffff;
+    --fp-border: #e2e8f0;
+    --fp-muted: #64748b;
+
+    --fp-font: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --fp-radius: 14px;
+    --fp-radius-lg: 20px;
+    --fp-radius-xl: 28px;
+
+    --fp-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+    --fp-shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.14);
+    --fp-shadow-primary: 0 8px 24px rgba(79, 70, 229, 0.25);
+}
+
+/* ─── BASE ───────────────────────────────────────────────────────────────── */
+.faculty-portal-wrap {
+    font-family: var(--fp-font);
+    background: var(--fp-bg);
+    color: var(--fp-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+}
+
+.faculty-portal-wrap *,
+.faculty-portal-wrap *::before,
+.faculty-portal-wrap *::after {
+    box-sizing: border-box;
+}
+
+.faculty-portal-wrap h1,
+.faculty-portal-wrap h2,
+.faculty-portal-wrap h3,
+.faculty-portal-wrap h4,
+.faculty-portal-wrap h5,
+.faculty-portal-wrap h6 {
+    font-family: var(--fp-font);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+}
+
+/* ─── CORRECTION STYLES ────────────────────────────────────────────────────── */
+.faculty-portal-wrap .correction-message {
+    color: #ef4444;
+    /* fp-danger */
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef2f2;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #fee2e2;
+    animation: fadeInDown 0.3s ease;
+}
+
+.faculty-portal-wrap .correction-highlight {
+    border-color: #ef4444 !important;
+    background-color: #fffbfa !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────────────── */
+.sidebar {
+    background: linear-gradient(160deg, #0d1b4b 0%, #1e3a8a 40%, #312e81 75%, #1e1b4b 100%);
+    min-height: 100vh;
+    padding: 0;
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Subtle background pattern on sidebar */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.14) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* ─── STEP MENU ──────────────────────────────────────────────────────────── */
+.step-menu {
+    list-style: none;
+    padding: 0 12px;
+    margin: 8px 0 0 0;
+}
+
+.step-menu li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    padding: 11px 16px;
+    color: rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: 1px solid transparent;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.01em;
+}
+
+.step-menu li:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateX(3px);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.step-menu li.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-weight: 650;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.step-menu li.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, #818cf8, #c4b5fd);
+}
+
+.sidebar-label {
+    letter-spacing: 1.5px;
+    font-size: 0.65rem;
+    padding: 0 16px;
+    margin: 20px 0 6px 0;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sidebar-divider {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    margin: 6px 16px !important;
+}
+
+/* ─── MAIN CONTENT AREA ──────────────────────────────────────────────────── */
+.faculty-portal-wrap .main-content {
+    background: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* ─── CARDS ──────────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .card {
+    background: var(--fp-white);
+    border: 1px solid #e8edf5 !important;
+    border-radius: var(--fp-radius-lg) !important;
+    box-shadow: var(--fp-shadow);
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+    overflow: hidden;
+}
+
+.faculty-portal-wrap .card:hover {
+    box-shadow: var(--fp-shadow-lg);
+}
+
+/* Section header bar inside cards */
+.faculty-portal-wrap .card .section-header,
+.faculty-portal-wrap .card-header {
+    background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%) !important;
+    border-bottom: 1px solid #e0e7ff !important;
+    padding: 18px 28px !important;
+}
+
+/* ─── FORM INPUTS ────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .form-control,
+.faculty-portal-wrap .form-select {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-family: var(--fp-font);
+    color: #1e293b;
+    transition: all 0.2s ease;
+    box-shadow: none;
+}
+
+.faculty-portal-wrap .form-control:focus,
+.faculty-portal-wrap .form-select:focus {
+    border-color: var(--fp-indigo);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    outline: none;
+}
+
+.faculty-portal-wrap .form-control::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.faculty-portal-wrap .form-label {
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: #374151;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.faculty-portal-wrap .form-text {
+    color: var(--fp-muted);
+    font-size: 0.78rem;
+}
+
+/* Input group */
+.faculty-portal-wrap .input-group .form-control {
+    border-radius: 0 10px 10px 0;
+}
+
+.faculty-portal-wrap .input-group-text {
+    background: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    color: var(--fp-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ─── BUTTONS ────────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .btn {
+    font-family: var(--fp-font);
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 10px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.875rem;
+    letter-spacing: -0.01em;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.faculty-portal-wrap .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.2s;
+}
+
+.faculty-portal-wrap .btn:hover::after {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.faculty-portal-wrap .btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+}
+
+.faculty-portal-wrap .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #4338ca, #4f46e5);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.38);
+}
+
+.faculty-portal-wrap .btn-success {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+}
+
+.faculty-portal-wrap .btn-success:hover:not(:disabled) {
+    background: linear-gradient(135deg, #047857, #059669);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.36);
+}
+
+.faculty-portal-wrap .btn-danger {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+}
+
+.faculty-portal-wrap .btn-danger:hover:not(:disabled) {
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.32);
+}
+
+.faculty-portal-wrap .btn-warning {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);
+}
+
+.faculty-portal-wrap .btn-warning:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.faculty-portal-wrap .btn-outline-secondary {
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    color: #374151;
+}
+
+.faculty-portal-wrap .btn-outline-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.faculty-portal-wrap .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.faculty-portal-wrap .btn-sm {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+}
+
+.faculty-portal-wrap .rounded-pill {
+    border-radius: 50px !important;
+}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────────────────────── */
+.faculty-portal-wrap .progress {
+    background: #e8edf5;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.faculty-portal-wrap .progress-bar {
+    background: linear-gradient(90deg, #4f46e5, #818cf8);
+    border-radius: 50px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    animation: shimmer 3s infinite;
+    background-size: 200% 100%;
+    background-image: linear-gradient(90deg, #4f46e5 0%, #818cf8 50%, #4f46e5 100%);
+}
+
+/* ─── BADGES & PILLS ─────────────────────────────────────────────────────── */
+.faculty-portal-wrap .badge {
+    font-family: var(--fp-font);
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+/* Status badge specific */
+.faculty-portal-wrap .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ─── TABLE ──────────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .table {
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+.faculty-portal-wrap .table thead th {
+    background: #f8faff;
+    color: #4f46e5;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid #e0e7ff;
+    padding: 12px 16px;
+}
+
+.faculty-portal-wrap .table tbody td {
+    padding: 11px 16px;
+    vertical-align: middle;
+    border-color: #f1f5f9;
+    color: #374151;
+}
+
+.faculty-portal-wrap .table tbody tr:hover td {
+    background: #fafbff;
+}
+
+.faculty-portal-wrap .table-bordered {
+    border: 1px solid #e8edf5 !important;
+}
+
+.faculty-portal-wrap .table-bordered th,
+.faculty-portal-wrap .table-bordered td {
+    border-color: #e8edf5 !important;
+}
+
+/* ─── ALERTS ─────────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .alert {
+    border-radius: 12px;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 14px 18px;
+}
+
+.faculty-portal-wrap .alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-left: 4px solid #f59e0b !important;
+    border-radius: 0 12px 12px 0 !important;
+}
+
+.faculty-portal-wrap .alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border-left: 4px solid #10b981 !important;
+    border-radius: 0 12px 12px 0 !important;
+}
+
+.faculty-portal-wrap .alert-danger {
+    background: #fef2f2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444 !important;
+    border-radius: 0 12px 12px 0 !important;
+}
+
+.faculty-portal-wrap .alert-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border-left: 4px solid #3b82f6 !important;
+    border-radius: 0 12px 12px 0 !important;
+}
+
+/* ─── SECTION HEADERS (inside forms) ────────────────────────────────────── */
+.faculty-portal-wrap .bg-light {
+    background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%) !important;
+    border-left: 4px solid #6366f1 !important;
+    color: #1e293b !important;
+    padding: 10px 16px !important;
+    margin-bottom: 20px !important;
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* ─── HOVER EFFECTS ──────────────────────────────────────────────────────── */
+.hover-lift {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--fp-shadow-lg) !important;
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+}
+
+.faculty-portal-wrap .animate-fade-in-right {
+    animation: fadeInRight 0.45s ease-out both;
+}
+
+.faculty-portal-wrap .animate-fade-in-up {
+    animation: fadeInUp 0.45s ease-out both;
+}
+
+.faculty-portal-wrap .animate-pulse {
+    animation: pulsePortal 2s infinite ease-in-out;
+}
+
+/* ─── GLASSMORPHISM ──────────────────────────────────────────────────────── */
+.faculty-portal-wrap .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ─── CUSTOM SCROLLBAR ───────────────────────────────────────────────────── */
+.faculty-portal-wrap ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.faculty-portal-wrap ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.faculty-portal-wrap ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.faculty-portal-wrap ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ─── CORRECTION WORKFLOW ────────────────────────────────────────────────── */
+.faculty-portal-wrap .correction-highlight {
+    border: 2px solid #f59e0b !important;
+    background: #fffbeb !important;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15) !important;
+    border-radius: 10px;
+}
+
+.faculty-portal-wrap .correction-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: #b45309;
+    background: linear-gradient(135deg, #fef3c7, #fef9e7);
+    border-left: 3px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 6px 10px;
+    margin-top: 6px;
+}
+
+.faculty-portal-wrap .field-locked {
+    background: #f8fafc !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed;
+    border-color: #e2e8f0 !important;
+}
+
+/* ─── UTILITIES ──────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .text-primary {
+    color: #4f46e5 !important;
+}
+
+.faculty-portal-wrap .text-secondary {
+    color: var(--fp-muted) !important;
+}
+
+.faculty-portal-wrap .text-success {
+    color: #059669 !important;
+}
+
+.faculty-portal-wrap .text-danger {
+    color: #dc2626 !important;
+}
+
+.faculty-portal-wrap .text-warning {
+    color: #d97706 !important;
+}
+
+.faculty-portal-wrap .text-muted {
+    color: #94a3b8 !important;
+}
+
+.faculty-portal-wrap .bg-white {
+    background: #fff !important;
+}
+
+.faculty-portal-wrap .rounded-4 {
+    border-radius: var(--fp-radius-lg) !important;
+}
+
+.faculty-portal-wrap .shadow-sm {
+    box-shadow: var(--fp-shadow) !important;
+}
+
+.faculty-portal-wrap .shadow {
+    box-shadow: var(--fp-shadow) !important;
+}
+
+.faculty-portal-wrap .shadow-lg {
+    box-shadow: var(--fp-shadow-lg) !important;
+}
+
+.faculty-portal-wrap .transition-all {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faculty-portal-wrap .ls-1 {
+    letter-spacing: 0.04em;
+}
+
+/* ─── STEP COMPLETION CARDS (in form section view) ───────────────────────── */
+.faculty-portal-wrap .border-success {
+    border-color: #10b981 !important;
+}
+
+.faculty-portal-wrap .bg-success-subtle {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
+    color: #065f46 !important;
+}
+
+/* ─── FORM-CHECK (checkboxes, radios) ───────────────────────────────────── */
+.faculty-portal-wrap .form-check-input {
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid #cbd5e1;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+.faculty-portal-wrap .form-check-input:checked {
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.faculty-portal-wrap .form-check-label {
+    font-size: 0.875rem;
+    color: #374151;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ─── SPINNER ────────────────────────────────────────────────────────────── */
+.faculty-portal-wrap .spinner-border {
+    border-width: 0.2em;
+}
+
+/* ─── BORDER UTILITIES ───────────────────────────────────────────────────── */
+.faculty-portal-wrap .border {
+    border-color: #e8edf5 !important;
+}
+
+.faculty-portal-wrap .border-bottom {
+    border-bottom-color: #e8edf5 !important;
+}
+
+.faculty-portal-wrap .border-top {
+    border-top-color: #e8edf5 !important;
+}
+
+/* ─── FOCUS RING (accessibility) ─────────────────────────────────────────── */
+.faculty-portal-wrap *:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}

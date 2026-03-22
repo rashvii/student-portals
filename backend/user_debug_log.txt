@@ -1,0 +1,20 @@
+--- Listing All Users ---
+Username: 'gmsoundarya8@gmail.com', Email: 'gmsoundarya8@gmail.com', Password set: True, Staff: False, Active: True
+Username: 'student', Email: 'student@example.com', Password set: True, Staff: False, Active: True
+Username: 'rashvi.iet@srinivasuniversity.edu.in', Email: 'rashvi.iet@srinivasuniversity.edu.in', Password set: True, Staff: False, Active: True
+Username: 'rakiben287@muhaos.com', Email: 'rakiben287@muhaos.com', Password set: True, Staff: False, Active: True
+Username: 'deeplearn081@gmail.com', Email: 'deeplearn081@gmail.com', Password set: True, Staff: False, Active: True
+Username: 'test_bulk_user_1@example.com', Email: 'test_bulk_user_1@example.com', Password set: True, Staff: False, Active: True
+Username: 'test_bulk_user_2@example.com', Email: 'test_bulk_user_2@example.com', Password set: True, Staff: False, Active: True
+Username: 'test_bom_user@example.com', Email: 'test_bom_user@example.com', Password set: True, Staff: False, Active: True
+Username: 'rashumadival30@gmail.com', Email: 'rashumadival30@gmail.com', Password set: True, Staff: False, Active: True
+Username: 'rashumadivala30@gmail.com', Email: 'rashumadivala30@gmail.com', Password set: True, Staff: False, Active: True
+Username: 'rashvisalian@gmail.com', Email: 'rashvisalian@gmail.com', Password set: True, Staff: False, Active: True
+Username: 'rashviskm3022@gmail.com', Email: 'rashviskm3022@gmail.com', Password set: True, Staff: False, Active: True
+Username: 'yesijis503@iaciu.com', Email: 'yesijis503@iaciu.com', Password set: True, Staff: False, Active: True
+Username: 'wewaxev460@bitonc.com', Email: 'wewaxev460@bitonc.com', Password set: True, Staff: False, Active: True
+Username: 'vibekoj987@esyline.com', Email: 'vibekoj987@esyline.com', Password set: True, Staff: False, Active: True
+Username: 'admin', Email: 'admin@example.com', Password set: True, Staff: True, Active: True
+
+--- Testing Authentication ---
+SUCCESS: Authenticated as rashvi.iet@srinivasuniversity.edu.in

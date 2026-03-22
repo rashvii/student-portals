@@ -1,0 +1,8 @@
+django>=5.0
+djangorestframework
+django-cors-headers
+boto3
+django-storages
+python-dotenv
+psycopg2-binary
+xhtml2pdf

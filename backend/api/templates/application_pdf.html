@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Student Application</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.3;
+            color: #000;
+            background-color: #E8F3E8;
+            /* Light greenish background as per image */
+            padding: 20px;
+            border: 2px solid #000;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .header h2 {
+            text-decoration: underline;
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .photo-box {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20mm;
+            height: 25mm;
+            overflow: hidden;
+            border: 1px solid #000;
+            background-color: #fff;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-header {
+            margin-top: 40px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+            /* Reduced margin to fit */
+            background-color: #E8F3E8;
+            border: 1px solid #000;
+            /* Outer border */
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            /* Inner borders */
+            padding: 4px 8px;
+            /* Compact padding */
+            text-align: left;
+            vertical-align: top;
+            font-size: 9pt;
+        }
+
+        .section-header {
+            background-color: #D0E0D0;
+            /* Slightly darker green for headers */
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+            padding: 5px;
+            font-size: 10pt;
+        }
+
+        .label-col {
+            width: 40%;
+            font-weight: bold;
+            background-color: #E8F3E8;
+        }
+
+        .value-col {
+            width: 60%;
+            background-color: #E8F3E8;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 8pt;
+        }
+
+        .page-num {
+            text-align: center;
+            font-size: 8pt;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h2>Student Application PDF - {% now "Y" %}</h2>
+        <div class="photo-box">
+            {% if app.photo_url %}
+            <!-- Ideally this should be a local path for weasyprint/xhtml2pdf if possible, or a public URL -->
+            <img src="{{ app.photo_url }}" alt="Photo" />
+            {% else %}
+            <div style="text-align: center; padding-top: 30px; font-size: 8pt;">No Photo</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div>Application No: {{ app.id }}</div>
+        <div>Student Name: {{ app.full_name }}</div>
+    </div>
+
+    <!-- Personal Details Section -->
+    <table>
+        <tr>
+            <td colspan="2" class="section-header">Personal Details</td>
+        </tr>
+        <tr>
+            <td class="label-col">Full Name</td>
+            <td class="value-col">{{ app.full_name }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Date of Birth</td>
+            <td class="value-col">{{ app.dob|date:"d-m-Y" }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Gender</td>
+            <td class="value-col">{{ app.gender }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Mobile Number</td>
+            <td class="value-col">+91 {{ app.mobile }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Email</td>
+            <td class="value-col">{{ app.email }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Parent's Name</td>
+            <td class="value-col">{{ app.parent_name }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Parent's Contact</td>
+            <td class="value-col">+91 {{ app.parent_contact }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Address</td>
+            <td class="value-col">{{ app.address }}</td>
+        </tr>
+    </table>
+
+    <!-- Academic Details Section -->
+    <table>
+        <tr>
+            <td colspan="2" class="section-header">Academic Details</td>
+        </tr>
+        <tr>
+            <td class="label-col">Course & Branch</td>
+            <td class="value-col">{{ app.course }} - {{ app.branch }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Academic Year</td>
+            <td class="value-col">{{ app.academic_year }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">USN / Registration No</td>
+            <td class="value-col">{{ app.usn|default:"-" }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Admission Type</td>
+            <td class="value-col">{{ app.admission_type }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">Entrance Exam</td>
+            <td class="value-col">{{ app.entrance_exam|default:"-" }} (Rank: {{ app.entrance_rank|default:"-" }})</td>
+        </tr>
+        <tr>
+            <td class="label-col">Admission Date</td>
+            <td class="value-col">{{ app.admission_date|date:"d-m-Y" }}</td>
+        </tr>
+    </table>
+
+    <!-- Education History -->
+    <table>
+        <tr>
+            <td colspan="2" class="section-header">Education History</td>
+        </tr>
+        <tr>
+            <td class="label-col">10th Std School & Board</td>
+            <td class="value-col">{{ app.school_10 }} ({{ app.board_10 }})</td>
+        </tr>
+        <tr>
+            <td class="label-col">10th Std Year & Percentage</td>
+            <td class="value-col">{{ app.year_10 }} - {{ app.percentage_10 }}%</td>
+        </tr>
+        <tr>
+            <td class="label-col">12th/Diploma College</td>
+            <td class="value-col">{{ app.college_12 }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">12th Stream/Board</td>
+            <td class="value-col">{{ app.stream_12 }}</td>
+        </tr>
+        <tr>
+            <td class="label-col">12th Year & Percentage</td>
+            <td class="value-col">{{ app.year_12 }} - {{ app.percentage_12 }}%</td>
+        </tr>
+    </table>
+
+    <!-- Activities -->
+    {% if app.certifications or app.workshops or app.internships or app.projects or app.sports %}
+    <table>
+        <tr>
+            <td colspan="2" class="section-header">Activities & Achievements</td>
+        </tr>
+        {% if app.certifications %}
+        <tr>
+            <td class="label-col">Certifications</td>
+            <td class="value-col">{{ app.certifications }}</td>
+        </tr>
+        {% endif %}
+        {% if app.workshops %}
+        <tr>
+            <td class="label-col">Workshops</td>
+            <td class="value-col">{{ app.workshops }}</td>
+        </tr>
+        {% endif %}
+        {% if app.internships %}
+        <tr>
+            <td class="label-col">Internships</td>
+            <td class="value-col">{{ app.internships }}</td>
+        </tr>
+        {% endif %}
+        {% if app.projects %}
+        <tr>
+            <td class="label-col">Projects</td>
+            <td class="value-col">{{ app.projects }}</td>
+        </tr>
+        {% endif %}
+        {% if app.sports %}
+        <tr>
+            <td class="label-col">Sports</td>
+            <td class="value-col">{{ app.sports }}</td>
+        </tr>
+        {% endif %}
+    </table>
+    {% endif %}
+
+    <div class="footer">
+        {% now "d/m/Y H:i:s A" %}
+    </div>
+    <div class="page-num">
+        Page 1 of 1
+    </div>
+</body>
+
+</html>

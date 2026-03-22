@@ -1,0 +1,24 @@
+// Test file to add the missing functions
+const handleEditFaculty = (faculty) => {
+  setEditingFaculty(faculty);
+  setEditFormData({
+    full_name: faculty.full_name,
+    department: faculty.department,
+    designation: faculty.designation
+  });
+};
+
+const handleUpdateFaculty = async (e) => {
+  e.preventDefault();
+  setActionLoading(true);
+  try {
+    await axios.put(`${API}/edit-faculty/${editingFaculty.id}/`, editFormData);
+    await fetchFacultyList();
+    alert("Faculty details updated successfully!");
+    setEditingFaculty(null);
+  } catch (err) {
+    alert(err.response?.data?.error || "Update failed");
+  } finally {
+    setActionLoading(false);
+  }
+};

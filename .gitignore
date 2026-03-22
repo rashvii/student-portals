@@ -1,0 +1,39 @@
+# Test and debug files
+test_backend.py
+test_bulk.csv
+debug_auth.py
+debug_notif.py
+debug_notif_root.py
+temp_teammate/
+check_faculty_profile.py
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files
+.env
+*.env
+backend/.env
+public/server/.env

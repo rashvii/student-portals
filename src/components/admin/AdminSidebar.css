@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* ── Apply Inter font to all admin portal elements ── */
+aside,
+header.admin-header,
+main.admin-main,
+.admin-portal * {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Keyframe Animations ── */
+@keyframes sidebarOrbPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes dotDance {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.7);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes pulseRing {
+    0% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+}
+
+@keyframes liveBlink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes floatLogo {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes slideLabel {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes adminPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes skeletonPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Sidebar Orbs ── */
+.sidebar-orb-1 {
+    animation: sidebarOrbPulse 5s ease-in-out infinite;
+}
+
+.sidebar-orb-2 {
+    animation: sidebarOrbPulse 7s ease-in-out infinite 1s;
+}
+
+/* ── Sidebar Logo Float ── */
+.sidebar-logo-float {
+    animation: floatLogo 4s ease-in-out infinite;
+}
+
+/* ── Sidebar Active Dot ── */
+.sidebar-dot-dance {
+    animation: dotDance 1.5s ease-in-out infinite;
+}
+
+/* ── Sidebar Slide Label ── */
+.sidebar-slide-label {
+    animation: slideLabel 0.25s ease forwards;
+}
+
+/* ── Sidebar Nav Item Hover ── */
+.sidebar-nav-item:hover {
+    background: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* ── Sidebar Collapse Button ── */
+.sidebar-collapse-btn:hover {
+    background: rgba(99, 102, 241, 0.15) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+/* ── Sidebar Logout Button ── */
+.sidebar-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* ── Admin Page Enter Animation ── */
+.admin-page-enter {
+    animation: adminPageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Admin Glass Card ── */
+.admin-glass-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.admin-glass-card:hover {
+    box-shadow: 0 8px 40px rgba(99, 102, 241, 0.10), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Admin Stat Chip ── */
+.admin-stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    animation: countUp 0.4s ease forwards;
+}
+
+/* ── Status Badges ── */
+.admin-badge-approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.admin-badge-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.admin-badge-rejected {
+    background: #ffe4e6;
+    color: #9f1239;
+}
+
+.admin-badge-review {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+/* ── Primary Button ── */
+.admin-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #fff;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.30);
+    transition: all 0.2s ease;
+}
+
+.admin-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.40);
+}
+
+.admin-btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ── Danger Button ── */
+.admin-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    color: #fff;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(244, 63, 94, 0.30);
+    transition: all 0.2s ease;
+}
+
+/* ── Toast Notification ── */
+.admin-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9000;
+    min-width: 300px;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.16);
+    animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.admin-toast-success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.admin-toast-error {
+    background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+    color: #9f1239;
+    border: 1px solid #fda4af;
+}
+
+/* ── Skeleton Loader ── */
+.admin-skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+/* ── Live Dot ── */
+.admin-live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6366f1;
+    animation: liveBlink 1.8s ease-in-out infinite;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.7);
+}
+
+/* ── Table Row Hover ── */
+.admin-table-row {
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.admin-table-row:hover {
+    background: rgba(99, 102, 241, 0.04);
+}
+
+/* ── Glass Input ── */
+.admin-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid rgba(226, 232, 240, 1);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* ── Pulse Ring on Avatar ── */
+.admin-avatar-ring {
+    animation: pulseRing 2.5s ease-out infinite;
+}
+
+/* ── Cards entrance ── */
+.admin-card-enter {
+    animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.admin-card-enter:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.admin-card-enter:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.admin-card-enter:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.admin-card-enter:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+.admin-card-enter:nth-child(6) {
+    animation-delay: 0.30s;
+}
